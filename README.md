@@ -299,6 +299,24 @@ element calls when an AMR mesh is provided to a libMesh mesh manager.
   <img src="images/amr_mesh_tet.png" alt="Two region TET4 mesh after the application of AMR in XDG's test suite" width="231">
 </div>
 
+## amr_mesh_prism.exo
+
+This is a PRISM6 mesh of a two region geometry that is used to test prism
+support (without and with AMR). When testing AMR connectivity, the unadapted mesh is stored in this repository and refined within XDG's 
+test suite as AMR connectivity is not stored in Exodus files.
+
+No geometry metadata is added to this mesh. It is used purely to test element to element ray traversal and find
+element calls when an (adaptive) prism mesh is provided to a libMesh mesh manager.
+
+| Element Type  | Count (no AMR) | Count (with AMR) |
+|---------------|----------------|------------------|
+| Prism         |       64       |       2,136      |
+
+<div align="center">
+  <img src="images/amr_mesh_prism_unrefined.png" alt="Two region PRISM6 mesh prior to the application of AMR" width="231">
+  <img src="images/amr_mesh_prism.png" alt="Two region PRISM6 mesh after the application of AMR in XDG's test suite" width="231">
+</div>
+
 ## amr_mesh_hex.exo
 
 This is a hexahedral mesh of a two region geometry with elements generated from an adaptive mesh refinement sequence
@@ -315,6 +333,26 @@ element calls when an AMR mesh is provided to a libMesh mesh manager.
 <div align="center">
   <img src="images/amr_mesh_hex_unrefined.png" alt="Two region HEX8 mesh prior to the application of AMR" width="231">
   <img src="images/amr_mesh_hex.png" alt="Two region HEX8 mesh after the application of AMR in XDG's test suite" width="231">
+</div>
+
+## amr_mesh_mixed.exo
+
+This is a mixed PRISM6/HEX8 mesh of a two region geometry that is used to test mixed element support
+ (without and with AMR). When testing AMR connectivity, the unadapted mesh 
+is stored in this repository and refined within XDG's test suite as AMR connectivity is not stored in 
+Exodus files.
+
+No geometry metadata is added to this mesh. It is used purely to test element to element ray traversal and find
+element calls when an (adaptive) mixed element mesh is provided to a libMesh mesh manager.
+
+| Element Type  | Count (no AMR) | Count (with AMR) |
+|---------------|----------------|------------------|
+| Prism         |       48       |       1112       |
+| Hexahedron    |        8       |        512       |
+
+<div align="center">
+  <img src="images/amr_mesh_mixed_unrefined.png" alt="Two region mixed element mesh prior to the application of AMR" width="231">
+  <img src="images/amr_mesh_mixed.png" alt="Two region mixed element mesh after the application of AMR in XDG's test suite" width="231">
 </div>
 
 ## interior-volume-and-cavity-tet.exo/h5m
